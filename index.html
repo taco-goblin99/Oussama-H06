@@ -1,76 +1,76 @@
 <!DOCTYPE html>
 <html lang="ar">
 <head>
-  <meta charset="UTF-8">
-  <title>المارد الخاص 🔮</title>
-  <style>
-    body {
-      text-align: center;
-      font-family: Tahoma, Arial;
-      background: #f4f4f9;
-      margin: 0;
-      padding: 0;
-    }
-    h1 {
-      margin-top: 20px;
-      color: #333;
-    }
-    #game {
-      margin-top: 40px;
-    }
-    button {
-      padding: 10px 20px;
-      margin: 10px;
-      border: none;
-      background: #4CAF50;
-      color: white;
-      font-size: 16px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #45a049;
-    }
-    #question {
-      font-size: 20px;
-      margin: 20px 0;
-    }
-    img {
-      width: 150px;
-      margin-top: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<title>المارد الخاص 🔮</title>
+<style>
+  body {
+    font-family: Tahoma, Arial;
+    text-align: center;
+    background: linear-gradient(to bottom, #f0f8ff, #aee1f9);
+    padding: 20px;
+  }
+  h1 { color: #003366; }
+  button {
+    margin: 5px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  #result img {
+    border: 3px solid #003366;
+    border-radius: 10px;
+    margin-top: 20px;
+    width: 300px;
+  }
+</style>
 </head>
 <body>
-  <h1>المارد الخاص 🔮</h1>
-  <div id="game">
-    <p id="question">هل شخصيتك مشهورة؟</p>
-    <button onclick="answer('yes')">نعم</button>
-    <button onclick="answer('no')">لا</button>
-    <div>
-      <img src="sabiri.png" alt="المارد">
-    </div>
-  </div>
 
-  <script>
-    const questions = [
-      "هل شخصيتك مشهورة؟",
-      "هل شخصيتك يوتيوبر؟",
-      "هل شخصيتك من المغرب؟",
-      "هل شخصيتك ذكر؟",
-      "هل شخصيتك ترتدي ملابس نسائية؟"
-    ];
+<h1>المارد الخاص 🔮</h1>
+<p>جاوب على الأسئلة التالية...</p>
 
-    let current = 0;
+<div id="questions"></div>
 
-    function answer(response) {
-      current++;
-      if (current < questions.length) {
-        document.getElementById("question").textContent = questions[current];
-      } else {
-        document.getElementById("question").textContent = "عرفت الشخصية ديالك 😎!";
-      }
-    }
-  </script>
+<div id="result" style="display:none;">
+  <h2>عرفت الشخصية 😎</h2>
+  <img src="copito.png" alt="الشخصية">
+</div>
+
+<script>
+let q = 0;
+const questions = [
+  "هل ترتدي الشخصية ملابس نسائية؟",
+  "هل الشخصية ذكر؟",
+  "هل الشخصية عربية؟",
+  "هل الشخصية من أصول مغربية؟",
+  "هل الشخصية يوتيوبر؟",
+  "هل الشخصية تحب فريق برشلونة؟",
+  "هل الشخصية تحب ڤيني و حاقدة على كيليان مبابي؟",
+  "هل الشخصية قصيرة و تتظاهر بأنها طويلة؟",
+  "هل الشخصية معروفة بمؤخرتها الكبيرة و الجذابة؟"
+];
+
+function showQuestion() {
+  if (q < questions.length) {
+    document.getElementById("questions").innerHTML =
+      "<p><b>السؤال " + (q+1) + ":</b> " + questions[q] + "</p>" +
+      '<button onclick="nextQuestion()">نعم</button>' +
+      '<button onclick="nextQuestion()">لا</button>' +
+      '<button onclick="nextQuestion()">ربما</button>';
+  } else {
+    document.getElementById("questions").style.display = "none";
+    document.getElementById("result").style.display = "block";
+  }
+}
+
+function nextQuestion() {
+  q++;
+  showQuestion();
+}
+
+showQuestion();
+</script>
+
 </body>
 </html>
