@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>المارد الخاص 🔮</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Tahoma, Arial;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      margin-top: 20px;
+      color: #333;
+    }
+    #game {
+      margin-top: 40px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    #question {
+      font-size: 20px;
+      margin: 20px 0;
+    }
+    img {
+      width: 150px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>المارد الخاص 🔮</h1>
+  <div id="game">
+    <p id="question">هل شخصيتك مشهورة؟</p>
+    <button onclick="answer('yes')">نعم</button>
+    <button onclick="answer('no')">لا</button>
+    <div>
+      <img src="sabiri.png" alt="المارد">
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      "هل شخصيتك مشهورة؟",
+      "هل شخصيتك يوتيوبر؟",
+      "هل شخصيتك من المغرب؟",
+      "هل شخصيتك ذكر؟",
+      "هل شخصيتك ترتدي ملابس نسائية؟"
+    ];
+
+    let current = 0;
+
+    function answer(response) {
+      current++;
+      if (current < questions.length) {
+        document.getElementById("question").textContent = questions[current];
+      } else {
+        document.getElementById("question").textContent = "عرفت الشخصية ديالك 😎!";
+      }
+    }
+  </script>
+</body>
+</html>
